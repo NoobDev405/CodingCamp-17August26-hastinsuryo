@@ -1,0 +1,27 @@
+{
+  "name": "codingcamp-17august26-hastinsuryo",
+  "version": "1.0.0",
+  "description": "This is repository for mini project on program Coding Camp Software Engineering by Revou",
+  "main": "index.js",
+  "scripts": {
+    "test": "node ./node_modules/vitest/vitest.mjs run",
+    "test:watch": "node ./node_modules/vitest/vitest.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NoobDev405/CodingCamp-17August26-hastinsuryo.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/NoobDev405/CodingCamp-17August26-hastinsuryo/issues"
+  },
+  "homepage": "https://github.com/NoobDev405/CodingCamp-17August26-hastinsuryo#readme",
+  "devDependencies": {
+    "fast-check": "^4.9.0",
+    "jsdom": "^30.0.1",
+    "vitest": "^4.1.11"
+  }
+}

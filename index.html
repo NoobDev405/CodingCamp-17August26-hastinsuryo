@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense &amp; Budget Visualizer</title>
+    <!--
+      Requirement 7.5 — missing-file error logging:
+      If css/styles.css or js/app.js is absent from its designated location,
+      the browser will fail to load the resource and automatically log a console
+      error identifying the missing file URL. No additional application code is
+      needed; this is native browser behavior (network error / 404 surfaced in
+      DevTools Console and Network panels).
+    -->
+    <link rel="stylesheet" href="css/styles.css" />
+    <!-- Chart.js 4.5.x from CDN (requirement 7.4) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="app-wrapper">
+      <!-- Header: Balance Display (requirement 3.1) -->
+      <header class="app-header">
+        <h1 class="app-title">Expense &amp; Budget Visualizer</h1>
+      </header>
+
+      <div class="total_balance-panel">
+        <h2>Total Balance </h2>
+        <div id="balance-display" class="balance-display" aria-live="polite">
+        $0.00
+        </div>
+      </div>
+
+      <main class="app-main">
+        <!-- Input Form (requirement 1.1) -->
+        <section class="form-section" aria-labelledby="form-heading">
+          <h2 id="form-heading" class="section-title">Add Expense</h2>
+          <form id="expense-form" class="expense-form" novalidate>
+            <div class="form-group">
+              <label for="item-name">Item Name</label>
+              <input
+                type="text"
+                id="item-name"
+                name="itemName"
+                maxlength="100"
+                placeholder="e.g. Lunch, Bus fare"
+                autocomplete="off"
+              />
+              <span class="error-msg" id="error-item-name" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="amount">Amount</label>
+              <input
+                type="number"
+                id="amount"
+                name="amount"
+                min="0.01"
+                max="999999.99"
+                step="0.01"
+                placeholder="0.00"
+              />
+              <span class="error-msg" id="error-amount" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="category">Category</label>
+              <select id="category" name="category">
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Fun">Fun</option>
+              </select>
+              <span class="error-msg" id="error-category" role="alert"></span>
+            </div>
+
+            <button type="submit" class="btn-submit">Add Transactions</button>
+          </form>
+        </section>
+
+        <div class="content-grid">
+          <!-- Transaction List (requirement 2.1) -->
+          <section class="list-section" aria-labelledby="list-heading">
+            <h2 id="list-heading" class="section-title">Transactions</h2>
+            <ul
+              id="transaction-list"
+              class="transaction-list"
+              aria-label="Transaction list"
+            >
+              <!-- Transactions rendered here by UIController -->
+            </ul>
+          </section>
+
+          <!-- Pie Chart (requirement 4.1) -->
+          <section class="chart-section" aria-labelledby="chart-heading">
+            <h2 id="chart-heading" class="section-title">Spending by Category</h2>
+            <div class="chart-container">
+              <canvas id="pie-chart" aria-label="Spending distribution pie chart" role="img"></canvas>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Error banner (shown on localStorage / runtime errors) -->
+      <div id="error-banner" class="error-banner" role="alert" aria-live="assertive" hidden>
+        <span id="error-banner-message" class="error-banner-message"></span>
+        <button type="button" class="error-banner-close" aria-label="Dismiss error">&times;</button>
+      </div>
+    </div>
+
+    <!--
+      Inline styles are intentional here: css/styles.css may not load in the
+      same scenario that causes JavaScript to be unavailable (e.g. file:// security
+      restrictions), so the message must be self-contained.
+    -->
+    <noscript>
+      <p class="noscript-msg" style="
+        display: block;
+        margin: 2rem auto;
+        max-width: 480px;
+        padding: 1rem 1.25rem;
+        background: #fff3cd;
+        border: 1px solid #ffc107;
+        border-radius: 6px;
+        font-family: system-ui, sans-serif;
+        font-size: 1rem;
+        color: #664d03;
+        text-align: center;
+      ">
+        This application requires JavaScript to be enabled. Please enable
+        JavaScript in your browser settings and reload the page.
+      </p>
+    </noscript>
+
+    <!-- Application JS (deferred, requirement 7.2 / 7.3) -->
+    <script src="js/app.js" defer></script>
+  </body>
+</html>

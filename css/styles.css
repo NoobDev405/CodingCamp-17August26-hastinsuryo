@@ -1,0 +1,462 @@
+/* =========================================================
+   Expense & Budget Visualizer — styles.css
+   Baseline reset + layout styles (requirement 7.1)
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. CSS Reset & Box Model
+   --------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------------------------------------------------------
+   2. Font Stack & Custom Properties
+   --------------------------------------------------------- */
+:root {
+  /* Typography */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-size-base: 1rem;
+  --font-size-sm: 0.875rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.75rem;
+  --font-size-2xl: 2.25rem;
+  --line-height: 1.5;
+
+  /* Colors */
+  --color-bg: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-border: #dde1e7;
+  --color-text: #1a1d23;
+  --color-text-muted: #6b7280;
+  --color-primary: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --color-danger: #dc2626;
+  --color-danger-hover: #b91c1c;
+  --color-success: #16a34a;
+  --color-balance: #1e293b;
+  --color-error-bg: #fef2f2;
+  --color-error-border: #fca5a5;
+  --color-banner-bg: #fef2f2;
+  --color-banner-border: #dc2626;
+
+  /* Category badge colors (matches Chart.js slice colors) */
+  --color-food: #FF6384;
+  --color-transport: #36A2EB;
+  --color-fun: #FFCE56;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Border radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  /* Transitions */
+  --transition: 150ms ease;
+}
+
+/* ---------------------------------------------------------
+   3. Base Elements
+   --------------------------------------------------------- */
+html {
+  font-size: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: var(--font-size-base);
+  border: none;
+  background: none;
+}
+
+input,
+select {
+  font-family: inherit;
+  font-size: var(--font-size-base);
+}
+
+/* ---------------------------------------------------------
+   4. App Layout (flex / grid container, responsive)
+   --------------------------------------------------------- */
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-4) var(--space-12);
+  gap: var(--space-6);
+}
+
+/* ---------------------------------------------------------
+   5. Header & Balance Display
+   --------------------------------------------------------- */
+.app-header {
+  text-align: center;
+}
+
+.app-title {
+  font-size: var(--font-size-xl);
+  color: var(--color-primary);
+}
+
+.total_balance-panel{
+  gap: var(--space-4);
+  padding: var(--space-6) var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.balance-display {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--color-balance);
+  letter-spacing: -0.02em;
+}
+
+/* ---------------------------------------------------------
+   6. Main Content Area
+   --------------------------------------------------------- */
+.app-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------------------------------------
+   7. Section Cards
+   --------------------------------------------------------- */
+.form-section,
+.list-section,
+.chart-section {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+}
+
+.section-title {
+  font-size: var(--font-size-lg);
+  color: var(--color-text);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-3);
+  border-bottom: 2px solid var(--color-border);
+}
+
+/* ---------------------------------------------------------
+   8. Input Form
+   --------------------------------------------------------- */
+.expense-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.form-group label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.form-group input,
+.form-group select {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  width: 100%;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.form-group input.is-invalid,
+.form-group select.is-invalid {
+  border-color: var(--color-danger);
+}
+
+/* Inline error messages (requirement 1.3, 1.4) */
+.error-msg {
+  font-size: var(--font-size-sm);
+  color: var(--color-danger);
+  min-height: 1.25em;
+  display: block;
+}
+
+.btn-submit {
+  padding: var(--space-3) var(--space-6);
+  background: var(--color-primary);
+  color: #ffffff;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: background var(--transition), transform var(--transition);
+  align-self: flex-start;
+}
+
+.btn-submit:hover {
+  background: var(--color-primary-hover);
+}
+
+.btn-submit:active {
+  transform: scale(0.97);
+}
+
+/* ---------------------------------------------------------
+   9. Transaction List
+   --------------------------------------------------------- */
+.list-section {
+  max-height: 60vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.transaction-list {
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-right: var(--space-1);
+}
+
+/* Scrollbar styling */
+.transaction-list::-webkit-scrollbar {
+  width: 6px;
+}
+.transaction-list::-webkit-scrollbar-track {
+  background: var(--color-bg);
+  border-radius: 3px;
+}
+.transaction-list::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+/* Individual transaction row */
+.transaction-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: box-shadow var(--transition);
+}
+
+.transaction-item:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.transaction-name {
+  flex: 1;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.transaction-amount {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Category badges */
+.transaction-category {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  color: #1a1d23;
+}
+
+.category-food      { background: color-mix(in srgb, var(--color-food) 30%, white); }
+.category-transport { background: color-mix(in srgb, var(--color-transport) 30%, white); }
+.category-fun       { background: color-mix(in srgb, var(--color-fun) 30%, white); }
+
+/* Fallback for browsers without color-mix */
+@supports not (background: color-mix(in srgb, red 50%, white)) {
+  .category-food      { background: #ffd6df; }
+  .category-transport { background: #cde8f9; }
+  .category-fun       { background: #fff4c0; }
+}
+
+/* Delete button */
+.btn-delete {
+  flex-shrink: 0;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  transition: background var(--transition);
+}
+
+.btn-delete:hover {
+  background: var(--color-error-bg);
+}
+
+/* Inline error on a transaction row (requirement 2.5) */
+.transaction-error {
+  font-size: var(--font-size-sm);
+  color: var(--color-danger);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-error-bg);
+  border: 1px solid var(--color-error-border);
+  border-radius: var(--radius-md);
+}
+
+/* Empty state message (requirement 2.6) */
+.empty-state {
+  text-align: center;
+  color: var(--color-text-muted);
+  padding: var(--space-10) var(--space-4);
+  font-size: var(--font-size-sm);
+}
+
+/* ---------------------------------------------------------
+   10. Pie Chart
+   --------------------------------------------------------- */
+.chart-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+#pie-chart {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ---------------------------------------------------------
+   11. Error Banner (requirement 3.6, 2.5, 6.1)
+   --------------------------------------------------------- */
+.error-banner {
+  position: fixed;
+  bottom: var(--space-6);
+  right: var(--space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-banner-bg);
+  border: 1px solid var(--color-banner-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  max-width: min(90vw, 480px);
+  z-index: 100;
+  /* 5-second auto-dismiss animation */
+  animation: banner-appear 0.2s ease, banner-fade 0.4s ease 4.6s forwards;
+}
+
+.error-banner[hidden] {
+  display: none;
+}
+
+.error-banner-message {
+  flex: 1;
+  font-size: var(--font-size-sm);
+  color: var(--color-danger);
+}
+
+.error-banner-close {
+  flex-shrink: 0;
+  font-size: var(--font-size-lg);
+  color: var(--color-danger);
+  line-height: 1;
+  padding: 0 var(--space-1);
+}
+
+.error-banner-close:hover {
+  opacity: 0.7;
+}
+
+@keyframes banner-appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes banner-fade {
+  to { opacity: 0; pointer-events: none; }
+}
+
+/* ---------------------------------------------------------
+   12. No-script Message
+   --------------------------------------------------------- */
+.noscript-msg {
+  text-align: center;
+  padding: var(--space-8);
+  font-size: var(--font-size-lg);
+  color: var(--color-danger);
+}
